@@ -48,3 +48,10 @@ body{line-height:1.4}
 .reason-list{line-height:1.48}
 .reason-list li{margin-bottom:7px}
 .story-card p+p{margin-top:14px}
+
+/* Closer paragraph/list rhythm to match the Wix book page. */
+.christmas-page .book-reasons .reason-list{line-height:1.3;margin-top:0;margin-bottom:12px;padding-left:22px}
+.christmas-page .book-reasons .reason-list li{margin:0 0 2px;padding:0}
+.christmas-page .book-reasons h2{margin-bottom:18px}
+.christmas-page p{line-height:1.38}
+.christmas-page .book-detail-grid{margin-top:48px}
