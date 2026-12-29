@@ -27,7 +27,8 @@ def points(values):
  rows=[]
  for text in values:
   before,sep,after=text.partition(':')
-  if sep: body='<strong>'+esc(before)+':</strong>'+esc(after)
+  if sep and before == 'Krásne ilustrácie': body='<strong>'+esc(before)+':</strong><span class="wix-illustration-copy">'+esc(after)+'</span>'
+  elif sep: body='<strong>'+esc(before)+':</strong>'+esc(after)
   elif text.startswith('Knižka je oficiálne odporúčaná pre čitateľov od 8 rokov'):
    body='Knižka je oficiálne <strong>odporúčaná pre čitateľov od 8 rokov</strong>'+esc(text.split('od 8 rokov',1)[1])
   else: body=esc(text)
