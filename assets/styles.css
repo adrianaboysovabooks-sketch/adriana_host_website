@@ -75,3 +75,14 @@ body{line-height:1.4}
 .mimosa-page .article-links li{line-height:1.25;margin:0 0 4px!important;padding:0}
 .mimosa-page .mimosa-right>.book-quote{font-size:20px!important;line-height:1.3!important}
 @media(max-width:560px){.mimosa-page .mimosa-right>.book-quote{font-size:18px!important;line-height:1.32!important}}
+
+
+/* Further tighten the Mimóza quotation and article-link list. */
+.mimosa-page .mimosa-right>.book-quote,
+.mimosa-page .mimosa-right>.book-quote p{font-size:16px!important;line-height:1.15!important}
+.mimosa-page .article-links ul{line-height:1.05!important}
+.mimosa-page .article-links li{line-height:1.05!important;margin:0 0 0!important;padding:0!important}
+@media(max-width:560px){
+  .mimosa-page .mimosa-right>.book-quote,
+  .mimosa-page .mimosa-right>.book-quote p{font-size:15px!important;line-height:1.15!important}
+}
