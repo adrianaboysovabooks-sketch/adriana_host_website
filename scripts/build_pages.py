@@ -110,7 +110,7 @@ fragment=f'''<article class="book-page inner fragment-page">
 <div class="opening-quote">{quote(g['quote'])}<p class="quote-attribution">— {esc(g['quote_author'])}</p></div>
 </div>
 <div class="book-detail-grid">
-<figure><img class="book-detail-photo" src="assets/images/fragmentarium-dublin.svg" alt="Kniha Fragmentárium pri rieke Liffey v Dubline" width="350" height="437" loading="eager" decoding="async"></figure>
+<figure><img class="book-detail-photo" src="assets/images/fragmentarium-dublin-river.webp" alt="Kniha Fragmentárium pri rieke Liffey v Dubline" width="1122" height="1402" loading="eager" decoding="async"></figure>
 <section class="story-card">
 <h2>{esc(g['characters_title'])}</h2>
 {paragraphs(g['characters'])}

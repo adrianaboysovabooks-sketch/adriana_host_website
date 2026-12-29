@@ -125,8 +125,6 @@ body{line-height:1.4}
 /* Fragmentárium: excerpt set like a book page; smaller heading in the box. */
 .excerpt-text p{margin:0;text-indent:1.5em}
 .excerpt-text p:first-child{text-indent:0}
-/* The Dublin photograph is small, so it is not enlarged past its own size. */
-.fragment-page .book-detail-photo{max-width:350px;margin:auto}
 
 /* O mne: slightly smaller stack of books. */
 .resources-grid figure.book-stack{width:82%;justify-self:center}
