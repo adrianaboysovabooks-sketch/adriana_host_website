@@ -27,13 +27,14 @@ def points(values):
  rows=[]
  for text in values:
   before,sep,after=text.partition(':')
-  if sep and before == 'Krásne ilustrácie': body='<strong>'+esc(before)+':</strong><span class="wix-illustration-copy">'+esc(after).replace('ilustrovala Zuzana Dreadka Krutá','<strong>ilustrovala Zuzana Dreadka Krutá</strong>')+'</span>'
+  if sep and before == 'Krásne ilustrácie': body='<strong>'+esc(before)+':</strong><span class="wix-illustration-copy">'+esc(after).replace('ilustrovala Zuzana Dreadka Krutá.','<strong>ilustrovala Zuzana Dreadka Krutá.</strong>')+'</span>'
   elif sep: body='<strong>'+esc(before)+':</strong>'+esc(after)
   elif text.startswith('Knižka je oficiálne odporúčaná pre čitateľov od 8 rokov'):
    body='Knižka je oficiálne <strong>odporúčaná pre čitateľov od 8 rokov</strong>'+esc(text.split('od 8 rokov',1)[1])
   else: body=esc(text)
   rows.append('<li>'+body+'</li>')
  return '<ul class="reason-list">'+''.join(rows)+'</ul>'
+def title_colour(markup,title):return markup.replace(title,f'<span class="title-colour">{title}</span>')
 def quote(text,cls=''):return f'<blockquote class="book-quote {cls}"><p>{esc(text)}</p></blockquote>'
 def articles(items):return '<section class="article-links"><h2>Odkazy na články</h2><ul>'+''.join('<li>'+item+'</li>' for item in items)+'</ul></section>'
 
@@ -67,23 +68,23 @@ def page(filename,title,description,body,cls=''):
 
 a=D['about']
 about=f'''<section class="about-intro inner">
-{image('author-library.webp','Adriana Boysová medzi knižničnými regálmi','library-portrait',True)}
+{image('author-library-2.webp','Adriana Boysová s knihou pri knižnici','library-portrait',True)}
 <div class="about-introduction"><h1>O autorke</h1>{paragraph(a['biography'])}</div></section>
 <section class="writing-section"><div class="inner"><h2>O písaní</h2>{paragraph(a['writing'][0],'writing-opening')}
-<div class="writing-grid"><figure>{image('author-bookshop.webp','Adriana Boysová so svojou knihou v kníhkupectve')}<figcaption>Príbeh môjho debutu</figcaption></figure><div>{paragraph(a['writing'][1])}</div></div>
-<div class="resources-grid"><div><h2>Knihy</h2>{paragraph(a['books'][0])}<ul class="publisher-list"><li>Zachránené Vianoce - vydavateľstvo {supplied_link('Albatrosmedia')}</li><li>Zamatový jež - vydavateľsvo {supplied_link('Lindeni')}</li><li>{esc(a['books'][3])}</li></ul>{image('mimosa-branch.avif','','mimosa-sprig')}</div><figure>{image('book-stack.webp','Stoh kníh na stole')}<figcaption>{supplied_link('Prečo, ako a kde píšem')}</figcaption></figure></div>
+<div class="writing-grid"><figure>{image('author-bookshop.webp','Adriana Boysová so svojou knihou v kníhkupectve')}<figcaption>{supplied_link('Príbeh môjho debutu')}</figcaption></figure><div>{paragraph(a['writing'][1])}</div></div>
+<div class="resources-grid"><div><h2>Knihy</h2>{paragraph(a['books'][0])}<ul class="publisher-list"><li>Zachránené Vianoce - vydavateľstvo {supplied_link('Albatrosmedia')}</li><li>Zamatový jež - vydavateľsvo {supplied_link('Lindeni')}</li><li>{esc(a['books'][3])}</li></ul>{image('mimosa-branch.avif','','mimosa-sprig')}</div><figure class="book-stack">{image('book-stack.webp','Stoh kníh na stole')}<figcaption>{supplied_link('Prečo, ako a kde píšem')}</figcaption></figure></div>
 </div></section>'''
 page('o-mne.html','O mne','O autorke Adriane Boysovej, jej písaní, knihách a príbehoch.',about,'about-page')
 
 c=D['christmas']
-christmas=f'''<article class="book-page inner christmas-page"><div class="christmas-opening"><div><h1>Zachránené<br>Vianoce</h1>{paragraph(c['intro'])}{quote(c['quote'])}</div>{image('christmas-story.webp','Ilustrácia dievčatka v žltej čiapke s mačkou v zasneženom meste','story-illustration',True)}</div>
-<div class="book-detail-grid"><div class="book-photos">{image('christmas-books.webp','Kniha Zachránené Vianoce na stole')}{image('christmas-launch.webp','Adriana Boysová a hostia pri uvedení knihy Zachránené Vianoce')}</div><div>{paragraph(c['tagline'],'book-tagline')}<section class="story-card">{paragraph(c['description'])}<h2>Povedali o knihe:</h2><blockquote>{paragraphs(c['review'])}</blockquote></section></div></div>
+christmas=f'''<article class="book-page inner christmas-page"><div class="christmas-opening"><div><h1>Zachránené<br>Vianoce</h1>{paragraph(c['intro'])}{quote(c['quote'])}</div><video class="story-illustration" src="assets/video/christmas-story.mp4" poster="assets/images/christmas-story.webp" width="544" height="736" autoplay muted loop playsinline preload="auto" aria-label="Animovaná ilustrácia dievčatka v žltej čiapke s mačkou v zasneženom meste"></video></div>
+<div class="book-detail-grid"><div class="book-photos">{image('christmas-books.webp','Kniha Zachránené Vianoce na stole')}{image('christmas-launch.webp','Adriana Boysová a hostia pri uvedení knihy Zachránené Vianoce')}</div><div>{paragraph(c['tagline'],'book-tagline')}<section class="story-card">{paragraph(c['description'])}<h2>Povedali o knihe:</h2><blockquote>{title_colour(paragraphs(c['review']),'Zachránené Vianoce')}</blockquote></section></div></div>
 <section class="book-reasons"><h2>Prečo si túto knihu prečítať</h2>{points(c['reasons'])}</section>{image('christmas-dream.avif','Ilustrácia dievčatka, ktoré sníva pod mesiacom medzi oblakmi','dream-illustration')}</article>'''
 page('zachranene-vianoce.html','Zachránené Vianoce','Čarovný a láskavý príbeh Adriany Boysovej o nádeji, priateľstve a vianočnom zázraku.',christmas)
 
 z=D['hedgehog']
-hedgehog=f'''<article class="book-page inner zamatovy-page"><h1>Zamatový jež</h1><div class="book-opening"><div>{paragraph(z['intro'])}{paragraph(z['tagline'],'book-tagline')}</div><div class="opening-quote">{quote(z['quote'])}</div></div>
-<div class="book-detail-grid"><figure>{image('zamatovy-jez-detail.webp','Kniha Zamatový jež pri domácom čítaní','book-detail-photo',True)}<figcaption>{quote(z['closing_quote'])}</figcaption></figure><section class="story-card">{paragraphs(z['description'])}</section></div>
+hedgehog=f'''<article class="book-page inner zamatovy-page"><h1>Zamatový jež</h1><div class="book-opening"><div>{paragraph(z['intro'])}{paragraph(z['tagline'],'book-tagline')}</div><div class="opening-quote">{quote(z['quote'])}{image('quote-sprig.svg','','quote-sprig',True)}</div></div>
+<div class="book-detail-grid"><figure>{image('zamatovy-jez-detail.webp','Kniha Zamatový jež pri domácom čítaní','book-detail-photo',True)}<figcaption>{quote(z['closing_quote'])}</figcaption></figure><section class="story-card">{title_colour(paragraphs(z['description']),'Zamatový jež')}</section></div>
 <section class="book-reasons"><h2>Prečo si román všimnúť</h2>{points(z['reasons'])}</section>
 {articles([supplied_link('Trinásť'),supplied_link('Autorka Zamatového'),supplied_link('Klub knihomolov'),supplied_link('Žijem v krajine')])}</article>'''
 page('zamatovy-jez.html','Zamatový jež','Spoločenský román Adriany Boysovej o dospievaní, vine, odpustení a hľadaní identity.',hedgehog)
@@ -91,10 +92,39 @@ page('zamatovy-jez.html','Zamatový jež','Spoločenský román Adriany Boysovej
 m=D['mimosa']
 mimosa=f'''<article class="book-page inner mimosa-page"><div class="mimosa-columns"><div><h1>Mimóza</h1>{paragraph(m['intro'])}<figure class="mimosa-cover">{image('mimoza.webp','Obálka knihy Mimóza od Adriany Boysovej','',True)}</figure><section class="mimosa-review"><h2>{esc(m['review_title'])}</h2>{paragraph(m['review'])}</section></div><div class="mimosa-right">{quote(m['quote'])}{image('mimosa-branch.avif','','mimosa-sprig')}<section class="story-card">{paragraph(m['description'])}</section></div></div>
 <section class="book-reasons"><h2>Prečo si knihu všimnúť</h2>{points(m['reasons'])}<h3>{esc(m['reader_title'])}</h3>{points(m['reader_reasons'])}</section>
-{articles(['Denník SME: '+supplied_link('Píšem o ľuďoch'), 'Denník Pravda: '+supplied_link('Mimóza:'),'Púchovské noviny: '+supplied_link('Adriana Boysová:')])}</article>'''
+{articles(['Denník SME:\u00a0'+supplied_link('Píšem o ľuďoch'), 'Denník Pravda: '+supplied_link('Mimóza:'),'Púchovské noviny: '+supplied_link('Adriana Boysová:')])}</article>'''
 page('mimoza.html','Mimóza','Osemnásť poviedok Adriany Boysovej o láske i neláske a príbehoch zo života.',mimosa)
 
-fragment=f'''<article class="book-page inner fragment-page"><h1>Fragmentárium</h1><p class="book-tagline">Trojgeneračný román <span class="novinka">(novinka)</span></p><figure class="fragment-cover">{image('fragmentarium.webp','Obálka knihy Fragmentárium od Adriany Boysovej','',True)}</figure></article>'''
+g=D['fragmentarium']
+def excerpt_line(i,text):
+ # indices 3-8 are the lines of the imagined postcard, set in italics
+ return f'<p><em>{esc(text)}</em></p>' if 3<=i<=8 else paragraph(text)
+fragment=f'''<article class="book-page inner fragment-page">
+<h1>Fragmentárium</h1>
+<div class="book-opening">
+<div>
+{paragraph(g['intro'])}
+{paragraph(g['description'])}
+{paragraph(g['publication'],'book-tagline publication-date')}
+</div>
+<div class="opening-quote">{quote(g['quote'])}<p class="quote-attribution">— {esc(g['quote_author'])}</p></div>
+</div>
+<div class="book-detail-grid">
+<figure><img class="book-detail-photo" src="assets/images/fragmentarium-dublin.svg" alt="Kniha Fragmentárium pri rieke Liffey v Dubline" width="350" height="437" loading="eager" decoding="async"></figure>
+<section class="story-card">
+<h2>{esc(g['characters_title'])}</h2>
+{paragraphs(g['characters'])}
+</section>
+</div>
+<section class="book-reasons fragment-excerpt">
+<h2>Ukážka</h2>
+<div class="excerpt-layout">
+<div class="excerpt-text">
+{chr(10).join(excerpt_line(i,t) for i,t in enumerate(g['excerpt']))}
+</div>
+{image('fragmentarium-dublin-cafe.webp','Čitateľka s knihou Fragmentárium na terase kaviarne v Dubline','cafe-photo')}
+</div>
+</section></article>'''
 page('fragmentarium.html','Fragmentárium','Fragmentárium — trojgeneračný román Adriany Boysovej.',fragment)
 
 club='https://adrianaboysova.wixsite.com/adriana-boysov/event-list'

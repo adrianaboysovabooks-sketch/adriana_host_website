@@ -84,6 +84,13 @@ function showAllReveals() {
     element.style.removeProperty('--reveal-delay');
   });
 }
+// Moving illustrations stay still for visitors who ask for reduced motion.
+function syncVideos() {
+  document.querySelectorAll('video[autoplay]').forEach(video => {
+    if (motion.matches) {video.pause();video.controls = true;} else {video.controls = false;video.play().catch(() => {video.controls = true;});}
+  });
+}
+motion.addEventListener('change', syncVideos);syncVideos();
 function setupScrollReveals() {
   showAllReveals();
   if (motion.matches || !('IntersectionObserver' in window)) return;
