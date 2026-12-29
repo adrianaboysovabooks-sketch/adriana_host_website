@@ -27,7 +27,11 @@ def points(values):
  rows=[]
  for text in values:
   before,sep,after=text.partition(':')
-  rows.append('<li>'+('<strong>'+esc(before)+':</strong>'+esc(after) if sep else esc(text))+'</li>')
+  if sep: body='<strong>'+esc(before)+':</strong>'+esc(after)
+  elif text.startswith('Knižka je oficiálne odporúčaná pre čitateľov od 8 rokov'):
+   body='Knižka je oficiálne <strong>odporúčaná pre čitateľov od 8 rokov</strong>'+esc(text.split('od 8 rokov',1)[1])
+  else: body=esc(text)
+  rows.append('<li>'+body+'</li>')
  return '<ul class="reason-list">'+''.join(rows)+'</ul>'
 def quote(text,cls=''):return f'<blockquote class="book-quote {cls}"><p>{esc(text)}</p></blockquote>'
 def articles(items):return '<section class="article-links"><h2>Odkazy na články</h2><ul>'+''.join('<li>'+item+'</li>' for item in items)+'</ul></section>'
@@ -72,7 +76,7 @@ page('o-mne.html','O mne','O autorke Adriane Boysovej, jej písaní, knihách a 
 
 c=D['christmas']
 christmas=f'''<article class="book-page inner christmas-page"><div class="christmas-opening"><div><h1>Zachránené<br>Vianoce</h1>{paragraph(c['intro'])}{quote(c['quote'])}</div>{image('christmas-story.webp','Ilustrácia dievčatka v žltej čiapke s mačkou v zasneženom meste','story-illustration',True)}</div>
-<div class="book-detail-grid"><div class="book-photos">{image('christmas-books.webp','Kniha Zachránené Vianoce na stole')}{image('christmas-launch.webp','Adriana Boysová a hostia pri uvedení knihy Zachránené Vianoce')}</div><div>{paragraph(c['tagline'],'book-tagline')}<section class="story-card">{paragraph(c['description'])}<h2>Povedali o knihe:</h2><blockquote>{paragraphs(c['review'])}</blockquote></section><p class="book-signature" aria-hidden="true">Zachránené Vianoce</p></div></div>
+<div class="book-detail-grid"><div class="book-photos">{image('christmas-books.webp','Kniha Zachránené Vianoce na stole')}{image('christmas-launch.webp','Adriana Boysová a hostia pri uvedení knihy Zachránené Vianoce')}</div><div>{paragraph(c['tagline'],'book-tagline')}<section class="story-card">{paragraph(c['description'])}<h2>Povedali o knihe:</h2><blockquote>{paragraphs(c['review'])}</blockquote></section></div></div>
 <section class="book-reasons"><h2>Prečo si túto knihu prečítať</h2>{points(c['reasons'])}</section>{image('christmas-dream.avif','Ilustrácia dievčatka, ktoré sníva pod mesiacom medzi oblakmi','dream-illustration')}</article>'''
 page('zachranene-vianoce.html','Zachránené Vianoce','Čarovný a láskavý príbeh Adriany Boysovej o nádeji, priateľstve a vianočnom zázraku.',christmas)
 
