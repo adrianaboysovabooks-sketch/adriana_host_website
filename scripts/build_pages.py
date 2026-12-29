@@ -89,7 +89,10 @@ mimosa=f'''<article class="book-page inner mimosa-page"><div class="mimosa-colum
 {articles([esc(m['unlinked_article']), 'Denník Pravda: '+supplied_link('Mimóza:'),'Púchovské noviny: '+supplied_link('Adriana Boysová:')])}</article>'''
 page('mimoza.html','Mimóza','Osemnásť poviedok Adriany Boysovej o láske i neláske a príbehoch zo života.',mimosa)
 
+fragment=f'''<article class="book-page inner fragment-page"><h1>Fragmentárium</h1><p class="book-tagline">Trojgeneračný román <span class="novinka">(novinka)</span></p><figure class="fragment-cover">{image('fragmentarium.webp','Obálka knihy Fragmentárium od Adriany Boysovej','',True)}</figure></article>'''
+page('fragmentarium.html','Fragmentárium','Fragmentárium — trojgeneračný román Adriany Boysovej.',fragment)
+
 club='https://adrianaboysova.wixsite.com/adriana-boysov/event-list'
 news=f'''<section class="news-page inner"><h1>Novinky</h1><article class="event-card">{image('book-club-reference.webp','Otvorená kniha počas čítania','',True)}<div><h2>Knižný klub</h2><p>Podľa dohody&nbsp; / &nbsp;Online</p><p>{linked('Viac informácií',club)}</p><a class="solid-button" href="{club}" aria-label="RSVP — pôvodná stránka knižného klubu">RSVP</a></div></article></section>'''
 page('novinky.html','Novinky','Knižný klub a stretnutia s autorkou Adrianou Boysovou.',news)
-print('Built o-mne.html, zachranene-vianoce.html, zamatovy-jez.html, mimoza.html and novinky.html; local navigation updated.')
+print('Built o-mne.html, zachranene-vianoce.html, zamatovy-jez.html, mimoza.html, novinky.html and fragmentarium.html; local navigation updated.')
