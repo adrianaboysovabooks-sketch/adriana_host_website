@@ -116,3 +116,8 @@ body{line-height:1.4}
   .zamatovy-page .article-links li{font-size:inherit!important;line-height:1.08!important;margin:0 0 1px!important}
   .zamatovy-page .article-links h2{font-size:40px!important;margin-bottom:16px!important}
 }
+
+
+/* Zachránené Vianoce: keep the illustration credit in the page's body font. */
+.christmas-page .book-reasons .wix-illustration-copy{font-family:inherit!important;font-size:inherit!important;font-weight:400!important;font-style:normal!important;line-height:inherit!important}
+.christmas-page .book-reasons .wix-illustration-copy strong{font-family:inherit!important;font-weight:700!important;color:#b25543!important}
