@@ -149,3 +149,6 @@ footer p+p{font-style:italic;font-size:.88em}
 /* Box headings stay small on phones too; keep the long Fragmentárium title on screen. */
 .detail-page .story-card h2{font-size:17px}
 @media(max-width:560px){.detail-page.detail-page .fragment-page h1{font-size:52px}}
+
+/* Book club: the e-mail address shown beside RSVP wraps on narrow screens. */
+.meeting-copy a,.event-card a{overflow-wrap:anywhere}

@@ -130,7 +130,7 @@ fragment=f'''<article class="book-page inner fragment-page">
 </section></article>'''
 page('fragmentarium.html','Fragmentárium','Fragmentárium — trojgeneračný román Adriany Boysovej.',fragment)
 
-club='https://adrianaboysova.wixsite.com/adriana-boysov/event-list'
-news=f'''<section class="news-page inner"><h1>Novinky</h1><article class="event-card">{image('book-club-reference.webp','Otvorená kniha počas čítania','',True)}<div><h2>Knižný klub</h2><p>Podľa dohody&nbsp; / &nbsp;Online</p><p>{linked('Viac informácií',club)}</p><a class="solid-button" href="{club}" aria-label="RSVP — pôvodná stránka knižného klubu">RSVP</a></div></article></section>'''
+club='mailto:adrianaboysova.books@gmail.com?subject=Kni%C5%BEn%C3%BD%20klub&amp;body=Dobr%C3%BD%20de%C5%88%2C%20m%C3%A1m%20z%C3%A1ujem%20z%C3%BA%C4%8Dastni%C5%A5%20sa%20kni%C5%BEn%C3%A9ho%20klubu.'
+news=f'''<section class="news-page inner"><h1>Novinky</h1><article class="event-card">{image('book-club-reference.webp','Otvorená kniha počas čítania','',True)}<div><h2>Knižný klub</h2><p>Podľa dohody&nbsp; / &nbsp;Online</p><p><a href="{club}">adrianaboysova.books@gmail.com</a></p><a class="solid-button" href="{club}" aria-label="RSVP — napísať e-mail o knižnom klube">RSVP</a></div></article></section>'''
 page('novinky.html','Novinky','Knižný klub a stretnutia s autorkou Adrianou Boysovou.',news)
 print('Built o-mne.html, zachranene-vianoce.html, zamatovy-jez.html, mimoza.html, novinky.html and fragmentarium.html; local navigation updated.')
