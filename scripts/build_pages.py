@@ -72,7 +72,7 @@ about=f'''<section class="about-intro inner">
 <div class="about-introduction"><h1>O autorke</h1>{paragraph(a['biography'])}</div></section>
 <section class="writing-section"><div class="inner"><h2>O písaní</h2>{paragraph(a['writing'][0],'writing-opening')}
 <div class="writing-grid"><figure>{image('author-bookshop.webp','Adriana Boysová so svojou knihou v kníhkupectve')}<figcaption>{supplied_link('Príbeh môjho debutu')}</figcaption></figure><div>{paragraph(a['writing'][1])}</div></div>
-<div class="resources-grid"><div><h2>Knihy</h2>{paragraph(a['books'][0])}<ul class="publisher-list"><li>Zachránené Vianoce - vydavateľstvo {supplied_link('Albatrosmedia')}</li><li>Zamatový jež - vydavateľstvo {supplied_link('Lindeni')}</li><li>{esc(a['books'][3])}</li></ul>{image('mimosa-branch.avif','','mimosa-sprig')}</div><figure class="book-stack">{image('book-stack.webp','Stoh kníh na stole')}<figcaption>{supplied_link('Prečo, ako a kde píšem')}</figcaption></figure></div>
+<div class="resources-grid"><div><h2>Knihy</h2>{paragraph(a['books'][0])}<ul class="publisher-list"><li>Fragmentárium - vydavateľstvo {linked('Lindeni',next(l['url'] for l in LINKS if l['label']=='Fragmentárium – Lindeni'))}</li><li>Zachránené Vianoce - vydavateľstvo {supplied_link('Albatrosmedia')}</li><li>Zamatový jež - vydavateľstvo {supplied_link('Lindeni')}</li><li>{esc(a['books'][3])}</li></ul>{image('mimosa-branch.avif','','mimosa-sprig')}</div><figure class="book-stack">{image('book-stack.webp','Stoh kníh na stole')}<figcaption>{supplied_link('Prečo, ako a kde píšem')}</figcaption></figure></div>
 </div></section>'''
 page('o-mne.html','O mne','O autorke Adriane Boysovej, jej písaní, knihách a príbehoch.',about,'about-page')
 
