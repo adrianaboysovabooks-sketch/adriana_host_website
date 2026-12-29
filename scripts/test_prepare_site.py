@@ -13,7 +13,7 @@ class PrepareSiteTests(unittest.TestCase):
             with self.subTest(base=base), tempfile.TemporaryDirectory() as tmp:
                 output = prepare(base, Path(tmp) / 'public', indexable=True)
                 locations = [node.text for node in ET.parse(output / 'sitemap.xml').findall('.//{*}loc')]
-                self.assertEqual(len(locations), 6)
+                self.assertEqual(len(locations), 7)
                 self.assertIn(base, locations)
                 for page in output.glob('*.html'):
                     url = base if page.name == 'index.html' else base + page.name

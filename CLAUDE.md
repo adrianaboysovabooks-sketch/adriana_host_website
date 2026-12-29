@@ -10,7 +10,7 @@ Read `README.md` (what each file does) and `HANDOVER.md` (preview, publishing, l
 - Keep the Slovak copy and diacritics exactly as supplied. Don't rewrite or translate text unless asked.
 - Interior pages are generated. Edit `content/pages.json` (copy) or `content/links.json` (links), then run `python3 scripts/build_pages.py`. Edit `index.html` directly for the homepage. All styling lives in `assets/styles.css`.
 - Keep local paths relative so the site works both at `*.github.io/<repo>/` and at a custom domain.
-- The pages carry `noindex` and `robots.txt` blocks crawlers until launch. Don't change that, the domain/DNS or anything on Wix without Adriana's explicit go-ahead.
+- The site is launched at https://adrianaboysova.eu/ and open to search engines. Add new pages to `sitemap.xml`. Don't change the domain/DNS or anything on Wix without Adriana's explicit go-ahead.
 
 ## Preview and checks
 
