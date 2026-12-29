@@ -104,3 +104,15 @@ body{line-height:1.4}
   .mimosa-page .book-reasons h2,
   .mimosa-page .article-links h2{font-size:40px!important;margin-bottom:16px!important}
 }
+
+
+/* Zamatový jež: use the same article-links typography and spacing as Mimóza. */
+.zamatovy-page .article-links ul{font-family:var(--body)!important;font-size:16px!important;line-height:1.05!important;margin-top:0!important;margin-bottom:0!important;padding-left:22px}
+.zamatovy-page .article-links li{font-family:inherit!important;font-size:inherit!important;line-height:1.05!important;margin:0 0 1px!important;padding:0!important}
+.zamatovy-page .article-links li a{font:inherit!important;line-height:inherit!important}
+.zamatovy-page .article-links h2{font-family:var(--heading)!important;font-size:clamp(35px,3.5vw,58px)!important;line-height:1.15!important;margin-bottom:18px!important}
+@media(max-width:560px){
+  .zamatovy-page .article-links ul{font-size:15px!important;line-height:1.08!important;padding-left:20px}
+  .zamatovy-page .article-links li{font-size:inherit!important;line-height:1.08!important;margin:0 0 1px!important}
+  .zamatovy-page .article-links h2{font-size:40px!important;margin-bottom:16px!important}
+}
