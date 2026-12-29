@@ -53,7 +53,7 @@ async def main():
    await js('Object.defineProperty(motion,"matches",{value:false,configurable:true});window.IntersectionObserver=undefined;setupScrollReveals();true')
    assert await js('document.querySelectorAll(".scroll-reveal").length')==0
    results=[]
-   for filename in ['index.html','o-mne.html','zachranene-vianoce.html','zamatovy-jez.html','mimoza.html','novinky.html']:
+   for filename in ['index.html','o-mne.html','zachranene-vianoce.html','zamatovy-jez.html','mimoza.html']:
     for width in [390,1440]:
      await call('browsingContext.setViewport',{'context':context,'viewport':{'width':width,'height':1000}})
      await call('browsingContext.navigate',{'context':context,'url':'http://127.0.0.1:8876/website/'+filename+'?review=entrances-qa','wait':'complete'})

@@ -2,7 +2,7 @@
 
 For GitHub ownership, collaborator access, updating together and preparing launch metadata, start with [HANDOVER.md](HANDOVER.md).
 
-Faithful static rebuild with a home page and five interior pages: O mne, Zachránené Vianoce, Zamatový jež, Mimóza and Novinky. No website registration, public hosting, DNS changes, subscriptions or replacement of Wix has taken place.
+Faithful static rebuild with a home page and interior pages: O mne, Fragmentárium, Zachránené Vianoce, Zamatový jež and Mimóza. No website registration, public hosting, DNS changes, subscriptions or replacement of Wix has taken place.
 
 ## Preview
 
@@ -19,7 +19,7 @@ The preview is local to this computer. It is not the externally accessible voice
 ## Files to edit
 
 - `index.html`: home-page text, navigation, book cards, author introduction, meetings and contact.
-- `o-mne.html`, `zachranene-vianoce.html`, `zamatovy-jez.html`, `mimoza.html`, `novinky.html`: generated static interior pages.
+- `o-mne.html`, `zachranene-vianoce.html`, `zamatovy-jez.html`, `mimoza.html`, `fragmentarium.html`: generated static interior pages.
 - `content/pages.json`: supplied Slovak copy for the interior pages; `content/links.json`: exact external destinations extracted from the supplied DOCX.
 - `scripts/build_pages.py`: regenerate interior pages after editing their content or templates. It reuses the homepage header/footer, updates local navigation and uses Pillow only during development. The deployed website needs no Python, installation or build.
 - `assets/styles.css`: layout, responsive breakpoints, colours, typography and reduced-motion treatment.
@@ -36,7 +36,7 @@ To add a book later, duplicate a `.book-card` article, supply an optimised cover
 
 - No Wix promotional banner or Wix application dependencies.
 - Navigation and the first three book-detail links open the rebuilt local pages. The fourth book card opens the supplied description in an accessible native dialog because its reference destination has not been verified.
-- RSVP leads to the existing Wix news/event list; a specific booking destination or replacement registration service remains unverified. The Novinky page recreates the existing book-club listing; its information and RSVP links remain on that original service. No form or fake confirmation has been added.
+- RSVP on the home page opens an e-mail to adrianaboysova.books@gmail.com. The site no longer links to Wix.
 - Facebook and Instagram profile URLs are missing from the brief and DOCX. Their icons are omitted until real destinations are supplied.
 - On phones the hero title and introduction appear below the portrait for readable text and a clear photo. No mobile screenshots were supplied; the responsive layout is a documented interpretation.
 - The hero portrait moves at 65% of the foreground text’s scrolling speed once the hero reaches the viewport top, creating the requested background/foreground parallax. The photo keeps its original crop and stays clipped within the hero. This follows the owner’s description; the Wix animation has not been independently measured. Motion is disabled for reduced-motion preferences and on small phones.

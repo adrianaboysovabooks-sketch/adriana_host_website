@@ -3,7 +3,7 @@ import asyncio,base64,json
 from pathlib import Path
 import websockets
 ROOT=Path(__file__).resolve().parents[1];REVIEW=ROOT.parent/'review'
-PAGES=['o-mne.html','zachranene-vianoce.html','zamatovy-jez.html','mimoza.html','novinky.html']
+PAGES=['o-mne.html','zachranene-vianoce.html','zamatovy-jez.html','mimoza.html']
 async def main():
  async with websockets.connect('ws://127.0.0.1:9224/session',max_size=40_000_000) as ws:
   serial=0

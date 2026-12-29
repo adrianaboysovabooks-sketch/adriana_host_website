@@ -1,4 +1,4 @@
-"""Rebuild the five supplied-reference pages as portable static HTML.
+"""Rebuild the supplied-reference pages as portable static HTML.
 
 Edit content/pages.json or links.json for copy and verified article destinations.
 Shared header/footer and styles come from index.html; no runtime framework is used.
@@ -40,11 +40,7 @@ def articles(items):return '<section class="article-links"><h2>Odkazy na článk
 
 home=(ROOT/'index.html').read_text()
 NAV={'https://adrianaboysova.wixsite.com/adriana-boysov/o-mne':'o-mne.html','https://adrianaboysova.wixsite.com/adriana-boysov/blank-2':'zachranene-vianoce.html','https://adrianaboysova.wixsite.com/adriana-boysov/blank':'zamatovy-jez.html','https://adrianaboysova.wixsite.com/adriana-boysov/blank-1':'mimoza.html'}
-# Replace only navigation's events link; RSVP remains on its verified original service.
 for old,new in sorted(NAV.items(),key=lambda item:len(item[0]),reverse=True):home=home.replace('href="'+old+'"','href="'+new+'"')
-nav_start=home.index('<nav id="main-nav"');nav_end=home.index('</nav>',nav_start)
-nav=home[nav_start:nav_end].replace('https://adrianaboysova.wixsite.com/adriana-boysov/event-list','novinky.html')
-home=home[:nav_start]+nav+home[nav_end:]
 (ROOT/'index.html').write_text(home)
 head=home[:home.index('<body>')]
 header=re.search(r'<header class="site-header">.*?</header>',home,re.S).group()
@@ -130,7 +126,4 @@ fragment=f'''<article class="book-page inner fragment-page">
 </section></article>'''
 page('fragmentarium.html','Fragmentárium','Fragmentárium — trojgeneračný román Adriany Boysovej.',fragment)
 
-club='mailto:adrianaboysova.books@gmail.com?subject=Kni%C5%BEn%C3%BD%20klub&amp;body=Dobr%C3%BD%20de%C5%88%2C%20m%C3%A1m%20z%C3%A1ujem%20z%C3%BA%C4%8Dastni%C5%A5%20sa%20kni%C5%BEn%C3%A9ho%20klubu.'
-news=f'''<section class="news-page inner"><h1>Novinky</h1><article class="event-card">{image('book-club-reference.webp','Otvorená kniha počas čítania','',True)}<div><h2>Knižný klub</h2><p>Podľa dohody&nbsp; / &nbsp;Online</p><p><a href="{club}">adrianaboysova.books@gmail.com</a></p><a class="solid-button" href="{club}" aria-label="RSVP — napísať e-mail o knižnom klube">RSVP</a></div></article></section>'''
-page('novinky.html','Novinky','Knižný klub a stretnutia s autorkou Adrianou Boysovou.',news)
-print('Built o-mne.html, zachranene-vianoce.html, zamatovy-jez.html, mimoza.html, novinky.html and fragmentarium.html; local navigation updated.')
+print('Built o-mne.html, zachranene-vianoce.html, zamatovy-jez.html, mimoza.html and fragmentarium.html; local navigation updated.')
