@@ -82,7 +82,7 @@ christmas=f'''<article class="book-page inner christmas-page"><div class="christ
 page('zachranene-vianoce.html','Zachránené Vianoce','Čarovný a láskavý príbeh Adriany Boysovej o nádeji, priateľstve a vianočnom zázraku.',christmas)
 
 z=D['hedgehog']
-hedgehog=f'''<article class="book-page inner"><h1>Zamatový jež</h1><div class="book-opening"><div>{paragraph(z['intro'])}{paragraph(z['tagline'],'book-tagline')}</div><div class="opening-quote">{quote(z['quote'])}</div></div>
+hedgehog=f'''<article class="book-page inner zamatovy-page"><h1>Zamatový jež</h1><div class="book-opening"><div>{paragraph(z['intro'])}{paragraph(z['tagline'],'book-tagline')}</div><div class="opening-quote">{quote(z['quote'])}</div></div>
 <div class="book-detail-grid"><figure>{image('zamatovy-jez-detail.webp','Kniha Zamatový jež pri domácom čítaní','book-detail-photo',True)}<figcaption>{quote(z['closing_quote'])}</figcaption></figure><section class="story-card">{paragraphs(z['description'])}</section></div>
 <section class="book-reasons"><h2>Prečo si román všimnúť</h2>{points(z['reasons'])}</section>
 {articles([supplied_link('Trinásť'),supplied_link('Autorka Zamatového'),supplied_link('Klub knihomolov'),supplied_link('Žijem v krajine')])}</article>'''
