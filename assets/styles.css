@@ -70,3 +70,8 @@ body{line-height:1.4}
 .christmas-page .book-tagline{font-size:23px!important;line-height:1.22}
 .christmas-page .christmas-opening .book-quote{font-size:24px!important;line-height:1.15}
 @media(max-width:560px){.book-page .book-reasons .reason-list,.book-page .book-reasons .reason-list li{font-size:15px;line-height:1.08!important}}
+
+/* Mimóza: compact article links and a more restrained "Strácame sa!" quotation. */
+.mimosa-page .article-links li{line-height:1.25;margin:0 0 4px!important;padding:0}
+.mimosa-page .mimosa-right>.book-quote{font-size:20px!important;line-height:1.3!important}
+@media(max-width:560px){.mimosa-page .mimosa-right>.book-quote{font-size:18px!important;line-height:1.32!important}}
