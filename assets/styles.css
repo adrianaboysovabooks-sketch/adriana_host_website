@@ -29,3 +29,5 @@ h1,h2,h3,.hero h1,.book-card h3{letter-spacing:-.01em}
 .fragment-page{text-align:center}.fragment-page h1{margin-bottom:20px}.fragment-page .book-tagline{margin:0 0 40px}.fragment-cover{max-width:460px;margin:0 auto!important}.fragment-cover img{width:100%}
 @media(min-width:1101px){.book-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.book-card{padding:14px}.book-card h3{font-size:clamp(26px,2.1vw,40px)}}
 @media(min-width:851px) and (max-width:1100px){.book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.site-header nav{gap:13px}.site-header nav a{font-size:13px}}
+/* Sociálne siete */
+.social-links{display:flex;gap:28px;margin-top:22px}.social-links a{display:flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%}.social-links a:hover{opacity:.8}
