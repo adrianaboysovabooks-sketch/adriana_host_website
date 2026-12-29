@@ -62,3 +62,11 @@ body{line-height:1.4}
 .christmas-page .book-reasons h2{margin-bottom:14px}
 .christmas-page .book-reasons .wix-illustration-copy{font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:400;font-style:normal;line-height:1.05}
 @media(max-width:560px){.christmas-page .book-reasons .reason-list,.christmas-page .book-reasons .reason-list li{font-size:15px;line-height:1.08!important}}
+
+/* Consistent compact list rhythm across every book page. */
+.book-page .book-reasons .reason-list{font-size:16px;line-height:1.05!important;margin:0;padding-left:22px}
+.book-page .book-reasons .reason-list li{line-height:1.05!important;margin:0 0 1px!important;padding:0}
+/* Slightly smaller lead-in and opening quotation on Zachránené Vianoce. */
+.christmas-page .book-tagline{font-size:23px!important;line-height:1.22}
+.christmas-page .christmas-opening .book-quote{font-size:24px!important;line-height:1.15}
+@media(max-width:560px){.book-page .book-reasons .reason-list,.book-page .book-reasons .reason-list li{font-size:15px;line-height:1.08!important}}
