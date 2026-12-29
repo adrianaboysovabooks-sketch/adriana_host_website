@@ -40,3 +40,11 @@ h1,h2,h3,.hero h1,.book-card h3{letter-spacing:-.01em}
 .book-page .book-opening>div>p,.book-page .story-card>p,.book-page .book-reasons>p{margin-bottom:17px}
 .book-page .book-reasons h2,.book-page .article-links h2{margin-bottom:26px}
 @media(max-width:560px){.book-page>h1{margin-bottom:30px}.book-page p{line-height:1.65}.book-page .book-opening>div>p,.book-page .story-card>p,.book-page .book-reasons>p{margin-bottom:14px}}
+
+/* Tighter text rhythm across the site, especially the book-page lists. */
+body{line-height:1.4}
+.detail-page p{line-height:1.45}
+.book-page p{line-height:1.48}
+.reason-list{line-height:1.48}
+.reason-list li{margin-bottom:7px}
+.story-card p+p{margin-top:14px}
