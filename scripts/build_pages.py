@@ -91,7 +91,7 @@ page('zamatovy-jez.html','Zamatový jež','Spoločenský román Adriany Boysovej
 m=D['mimosa']
 mimosa=f'''<article class="book-page inner mimosa-page"><div class="mimosa-columns"><div><h1>Mimóza</h1>{paragraph(m['intro'])}<figure class="mimosa-cover">{image('mimoza.webp','Obálka knihy Mimóza od Adriany Boysovej','',True)}</figure><section class="mimosa-review"><h2>{esc(m['review_title'])}</h2>{paragraph(m['review'])}</section></div><div class="mimosa-right">{quote(m['quote'])}{image('mimosa-branch.avif','','mimosa-sprig')}<section class="story-card">{paragraph(m['description'])}</section></div></div>
 <section class="book-reasons"><h2>Prečo si knihu všimnúť</h2>{points(m['reasons'])}<h3>{esc(m['reader_title'])}</h3>{points(m['reader_reasons'])}</section>
-{articles([esc(m['unlinked_article']), 'Denník Pravda: '+supplied_link('Mimóza:'),'Púchovské noviny: '+supplied_link('Adriana Boysová:')])}</article>'''
+{articles(['Denník SME: '+supplied_link('Píšem o ľuďoch'), 'Denník Pravda: '+supplied_link('Mimóza:'),'Púchovské noviny: '+supplied_link('Adriana Boysová:')])}</article>'''
 page('mimoza.html','Mimóza','Osemnásť poviedok Adriany Boysovej o láske i neláske a príbehoch zo života.',mimosa)
 
 fragment=f'''<article class="book-page inner fragment-page"><h1>Fragmentárium</h1><p class="book-tagline">Trojgeneračný román <span class="novinka">(novinka)</span></p><figure class="fragment-cover">{image('fragmentarium.webp','Obálka knihy Fragmentárium od Adriany Boysovej','',True)}</figure></article>'''
