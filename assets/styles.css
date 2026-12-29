@@ -86,3 +86,21 @@ body{line-height:1.4}
   .mimosa-page .mimosa-right>.book-quote,
   .mimosa-page .mimosa-right>.book-quote p{font-size:15px!important;line-height:1.15!important}
 }
+
+
+/* Match Mimóza article links to the typography and rhythm of the book-reasons lists. */
+.mimosa-page .book-reasons .reason-list,
+.mimosa-page .article-links ul{font-family:var(--body)!important;font-size:16px!important;line-height:1.05!important;margin-top:0!important;margin-bottom:0!important;padding-left:22px}
+.mimosa-page .book-reasons .reason-list li,
+.mimosa-page .article-links li{font-family:inherit!important;font-size:inherit!important;line-height:1.05!important;margin:0 0 1px!important;padding:0!important}
+.mimosa-page .article-links li a{font:inherit!important;line-height:inherit!important}
+.mimosa-page .book-reasons h2,
+.mimosa-page .article-links h2{font-family:var(--heading)!important;font-size:clamp(35px,3.5vw,58px)!important;line-height:1.15!important;margin-bottom:18px!important}
+@media(max-width:560px){
+  .mimosa-page .book-reasons .reason-list,
+  .mimosa-page .article-links ul{font-size:15px!important;line-height:1.08!important;padding-left:20px}
+  .mimosa-page .book-reasons .reason-list li,
+  .mimosa-page .article-links li{font-size:inherit!important;line-height:1.08!important;margin:0 0 1px!important}
+  .mimosa-page .book-reasons h2,
+  .mimosa-page .article-links h2{font-size:40px!important;margin-bottom:16px!important}
+}
