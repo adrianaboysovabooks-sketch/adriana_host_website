@@ -149,3 +149,12 @@ footer p+p{font-style:italic;font-size:.88em}
 /* Box headings stay small on phones too; keep the long Fragmentárium title on screen. */
 .detail-page .story-card h2{font-size:17px}
 @media(max-width:560px){.detail-page.detail-page .fragment-page h1{font-size:52px}}
+
+/* Book titles scale with their box, so a long title such as "Fragmentárium" never crosses the border. */
+.book-card{container-type:inline-size}
+.books .book-card h3{max-width:100%;overflow-wrap:break-word;font-size:min(clamp(29px,2.6vw,48px),14.5cqi)}
+@media(max-width:850px){.books .book-card h3{font-size:min(36px,14.5cqi)}}
+@media(max-width:560px){.books .book-card h3{font-size:min(28px,14.5cqi)}}
+
+/* Very narrow phones: page headings shrink with the screen. */
+@media(max-width:374px){#main .inner h1,#main.inner h1{font-size:12.5vw!important}}
