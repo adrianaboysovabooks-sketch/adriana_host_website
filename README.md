@@ -36,7 +36,7 @@ To add a book later, duplicate a `.book-card` article, supply an optimised cover
 
 - No Wix promotional banner or Wix application dependencies.
 - Navigation and the first three book-detail links open the rebuilt local pages. The fourth book card opens the supplied description in an accessible native dialog because its reference destination has not been verified.
-- RSVP on the home page opens an e-mail to adrianaboysova.books@gmail.com. The site no longer links to Wix.
+- The "Napíš mi" button on the home page opens an e-mail to adrianaboysova.books@gmail.com. The site no longer links to Wix.
 - Facebook and Instagram profile URLs are missing from the brief and DOCX. Their icons are omitted until real destinations are supplied.
 - On phones the hero title and introduction appear below the portrait for readable text and a clear photo. No mobile screenshots were supplied; the responsive layout is a documented interpretation.
 - The hero portrait moves at 65% of the foreground text’s scrolling speed once the hero reaches the viewport top, creating the requested background/foreground parallax. The photo keeps its original crop and stays clipped within the hero. This follows the owner’s description; the Wix animation has not been independently measured. Motion is disabled for reduced-motion preferences and on small phones.
